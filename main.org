@@ -1,0 +1,44 @@
+#+OPTIONS: ^:nil toc:nil
+
+
+
+* How to submit a script for batch processing and check status
+Before proceeding, clone first the repository for the practice scripts.
+#+begin_src fish
+  git clone URL
+#+end_src
+** Your first Slurm Script
+Go to the =first-job-script= directory and modify the =script_job.sbatch= file.
+#+begin_src fish :tangle first-job-script/sbatch_script.sh :exports result
+  #!/bin/bash
+  #SBATCH --qos=$QoS
+  #SBATCH --partition=$PARTITION
+
+  hostname
+#+end_src
+Replace the =$QoS= and =$PARTITION= with *debug_default* and *debug* respectively.
+Submit the job to Slurm using the =sbatch= command.
+#+begin_src fish
+  sbatch sbatch_script.sh
+#+end_src
+Slurm writes the output of the job in a file with the naming convention *slurm-JOBID.out*.
+
+** Checking the queue status with =squeue=
+Still in the =first-job-script= directory, copy the =sbatch_scrpt.sh= to a new file named =sbatch_script_sleep10.sh=.
+This command will prolong the job execution so that we have enough time to check the job status.
+#+begin_src fish :tangle first-job-script/sbatch_script_sleep10.sh :exports result
+  #!/bin/bash
+  #SBATCH --qos=$QoS
+  #SBATCH --partition=$PARTITION
+
+  sleep 10
+  hostname
+#+end_src
+Submit the script to Slurm and then check the status.
+#+begin_src fish
+  squeue --me
+#+end_src
+=squeue= will print all the jobs by default, to filter jobs that you own add the =--me= option.
+** Summary
+In this section we learned how to submit a script to Slurm using the  =sbatch= command.
+We were also able to check the status of the job using the =squeue= command.
